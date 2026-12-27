@@ -22,6 +22,12 @@ class BookingServiceTest {
     }
 
     @Test
+    void rejectsNullCustomer() {
+        var error = assertThrows(IllegalArgumentException.class, () -> service.create(null));
+        assertEquals("Customer name is required", error.getMessage());
+    }
+
+    @Test
     void reportsMissingBooking() {
         assertThrows(BookingNotFoundException.class, () -> service.get(UUID.randomUUID()));
     }
