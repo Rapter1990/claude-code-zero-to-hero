@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.venv/
+__pycache__/
+.mcp.json
+.claude/settings.local.json
+.env

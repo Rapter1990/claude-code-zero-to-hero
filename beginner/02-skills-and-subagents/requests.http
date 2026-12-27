@@ -1,0 +1,28 @@
+### Create a booking
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{"customerName":"Ada"}
+
+> {% client.global.set("bookingId", response.body.id); %}
+
+### Retrieve the booking
+GET http://localhost:8080/api/bookings/{{bookingId}}
+
+### Invalid customer
+POST http://localhost:8080/api/bookings
+Content-Type: application/json
+
+{"customerName":" "}
+
+### Cancel booking
+POST http://localhost:8080/api/bookings/{{bookingId}}/cancel
+
+### Cancel again: expect 200
+POST http://localhost:8080/api/bookings/{{bookingId}}/cancel
+
+### Retrieve cancelled booking
+GET http://localhost:8080/api/bookings/{{bookingId}}
+
+### Unknown booking: expect 404
+POST http://localhost:8080/api/bookings/00000000-0000-0000-0000-000000000000/cancel

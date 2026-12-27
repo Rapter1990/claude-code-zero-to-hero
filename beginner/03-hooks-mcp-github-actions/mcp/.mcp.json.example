@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "booking-build-evidence": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["REPLACE_WITH_ABSOLUTE_REPOSITORY_PATH/mcp/server.py"]
+    }
+  }
+}

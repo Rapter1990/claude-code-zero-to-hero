@@ -1,0 +1,39 @@
+name: Beginner labs CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter:
+          - 01-context-engineering
+          - 02-skills-and-subagents
+          - 03-hooks-mcp-github-actions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: 'beginner/*/pom.xml'
+      - name: Verify chapter
+        working-directory: beginner/${{ matrix.chapter }}
+        run: mvn --batch-mode clean verify
+  python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: beginner/03-hooks-mcp-github-actions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify local evidence parser and guard
+        run: python -m unittest discover -s mcp -p 'test_*.py' -v
