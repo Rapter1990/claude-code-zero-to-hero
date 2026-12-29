@@ -130,11 +130,14 @@ To implement it independently, start from a clean Git working tree. Create an ex
 ```bash
 git switch -c lab/part-2-cancellation
 cp -R ../01-context-engineering/src/. src/
+rm src/test/java/com/example/booking/BookingRepositoryTest.java
 mvn clean verify
 claude
 ```
 
 This intentionally replaces this chapter's cancellation-specific Java files and tests with the earlier baseline. The original solution remains on your original branch. No Claude configs need to be copied.
+
+The copy does not delete files that exist only in this chapter, so the `rm` line removes `BookingRepositoryTest.java`. It tests the repository's `update` method, which the Part 1 baseline does not have.
 
 Invoke:
 
@@ -151,7 +154,7 @@ If you prefer not to replace any existing files, use the reference solution as-i
 
 ## 8. Verify the Feature and Review
 
-The reference solution contains eleven Java test methods, including five additional cancellation tests.
+The reference solution contains fifteen Java test methods, including seven cancellation tests.
 
 ```bash
 mvn clean verify

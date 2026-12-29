@@ -25,6 +25,25 @@ class BookingControllerTest {
                     """))
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.id").isNotEmpty())
+            .andExpect(jsonPath("$.customerName").value("Ada"))
+            .andExpect(jsonPath("$.status").value("CONFIRMED"));
+    }
+
+    @Test
+    void returnsConfirmedBooking() throws Exception {
+        var response = mvc.perform(post("/api/bookings")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {"customerName":"Ada"}
+                    """))
+            .andExpect(status().isCreated())
+            .andReturn().getResponse();
+        var id = objectMapper.readTree(response.getContentAsString()).get("id").asText();
+
+        mvc.perform(get("/api/bookings/{id}", id))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").value(id))
+            .andExpect(jsonPath("$.customerName").value("Ada"))
             .andExpect(jsonPath("$.status").value("CONFIRMED"));
     }
 
@@ -53,10 +72,13 @@ class BookingControllerTest {
             mvc.perform(post("/api/bookings/{id}/cancel", id))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(id))
+                .andExpect(jsonPath("$.customerName").value("Ada"))
                 .andExpect(jsonPath("$.status").value("CANCELLED"));
         }
         mvc.perform(get("/api/bookings/{id}", id))
             .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").value(id))
+            .andExpect(jsonPath("$.customerName").value("Ada"))
             .andExpect(jsonPath("$.status").value("CANCELLED"));
     }
 
