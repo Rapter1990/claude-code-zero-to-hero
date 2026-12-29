@@ -109,7 +109,6 @@ The Python parser and file guard can be checked using the included unit tests. J
 
 ## Inspiration and References
 
-- [Claude Code Best Practice](https://github.com/shanraisshan/claude-code-best-practice)
 - [Claude Code Documentation](https://code.claude.com/docs/en/overview)
 - [Claude Code in large codebases](https://code.claude.com/docs/en/large-codebases)
 - [Model Context Protocol Python SDK](https://github.com/modelcontextprotocol/python-sdk)

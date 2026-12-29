@@ -196,6 +196,5 @@ Expected: a focused test-only change. Do not accept claimed success without actu
 
 - https://code.claude.com/docs/en/memory
 - https://code.claude.com/docs/en/best-practices
-- https://github.com/shanraisshan/claude-code-best-practice
 
 Next: [Part 2 — Skills and Subagents](../02-skills-and-subagents/).

@@ -185,6 +185,5 @@ A separate AI review complements, but does not replace, developer review or succ
 
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/sub-agents
-- https://github.com/shanraisshan/claude-code-best-practice
 
 Previous: [Part 1](../01-context-engineering/). Next: [Part 3](../03-hooks-mcp-github-actions/).
